@@ -21,3 +21,5 @@ vim.api.nvim_create_autocmd("FileType", {
 require("nvim-treesitter").setup({
 	install_dir = vim.fn.stdpath("data") .. "/site",
 })
+
+require("tree-sitter-manager").setup()

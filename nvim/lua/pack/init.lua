@@ -34,6 +34,7 @@ vim.pack.add({
 
 	-- random
 	{ src = "https://github.com/nvim-treesitter/nvim-treesitter", branch = "main" },
+	{ src = "https://github.com/romus204/tree-sitter-manager.nvim" },
 	{ src = "https://github.com/nvim-neo-tree/neo-tree.nvim", branch = "v3.x" },
 	{ src = "https://github.com/akinsho/toggleterm.nvim" },
 	{ src = "https://github.com/mg979/vim-visual-multi" },

@@ -4,7 +4,7 @@ vim.opt.shellxquote = ""
 
 -- lazy load easy dotnet
 vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "cs" },
+	pattern = { "cs", "razor" },
 	once = true,
 	callback = function()
 		vim.pack.add({
