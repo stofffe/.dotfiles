@@ -212,7 +212,7 @@ local worktree_switch = function()
 	worktree_picker("Pick Worktree", get_lines, parse_line)
 end
 
-local worktree_remove = function()
+local worktree_remove = function(force)
 	local get_lines = function()
 		local lines = vim.fn.systemlist("git worktree list")
 		local formatted = {}
@@ -239,9 +239,15 @@ local worktree_remove = function()
 					"git",
 					"worktree",
 					"remove",
-					path,
 				}
 
+				if force then
+					table.insert(cmd, "--force")
+				end
+
+				table.insert(cmd, path)
+
+				-- run command
 				vim.fn.system(cmd)
 
 				print("Removed worktree " .. branch .. " at path " .. path)
@@ -252,12 +258,28 @@ local worktree_remove = function()
 			print("Could not parse worktree path")
 		end
 	end
-	worktree_picker("Remove Worktree", get_lines, parse_line)
+
+	local title = "Remove Worktree"
+	if force then
+		title = title .. " Force"
+	end
+
+	worktree_picker(title, get_lines, parse_line)
+end
+
+local worktree_remove_non_force = function()
+	worktree_remove(false)
+end
+
+local worktree_remove_force = function()
+	worktree_remove(true)
 end
 
 vim.api.nvim_create_user_command("WorktreeAdd", worktree_add, {})
-vim.api.nvim_create_user_command("WorktreeRemove", worktree_remove, {})
+vim.api.nvim_create_user_command("WorktreeRemove", worktree_remove_non_force, {})
+vim.api.nvim_create_user_command("WorktreeRemoveForce", worktree_remove_force, {})
 vim.api.nvim_create_user_command("WorktreeSwitch", worktree_switch, {})
 vim.keymap.set("n", "<leader>gw", worktree_switch, { desc = "[G]it [W]orktree [S]witch" })
 vim.keymap.set("n", "<leader>gwa", worktree_add, { desc = "[G]it [W]orktree [A]dd" })
-vim.keymap.set("n", "<leader>gwr", worktree_remove, { desc = "[G]it [W]orktree [R]emove" })
+vim.keymap.set("n", "<leader>gwr", worktree_remove_non_force, { desc = "[G]it [W]orktree [R]emove" })
+vim.keymap.set("n", "<leader>gwf", worktree_remove_force, { desc = "[G]it [W]orktree Remove [Force]" })
