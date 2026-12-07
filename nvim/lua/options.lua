@@ -15,6 +15,9 @@ vim.opt.smartcase = true
 
 vim.opt.hlsearch = false
 vim.opt.wrap = false
+vim.opt.breakindent = true
+vim.opt.linebreak = true
+vim.opt.breakindentopt = "shift:2"
 vim.opt.showbreak = "↪"
 vim.opt.wrapmargin = 1
 vim.opt.tabstop = 4
