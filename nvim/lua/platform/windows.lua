@@ -40,6 +40,16 @@ local function open_path(path)
 			"/Edit",
 			path,
 		}
+	elseif ext == ".ps1" then
+		command = {
+			"cmd",
+			"/C",
+			"start",
+			"",
+			"pwsh.exe",
+			"-File",
+			vim.fn.fnamemodify(path, ":p"),
+		}
 	end
 
 	vim.fn.jobstart(command, { detach = true })
